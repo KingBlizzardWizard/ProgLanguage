@@ -1,3 +1,5 @@
+# Joao Victor Moreira
+# Comp 350
 def tokenize(srcList):
     lexer = srcList
     numbList = ["1","2","3","4","5","6","7","8","9","0"]
@@ -56,7 +58,7 @@ def tokenize(srcList):
         k+=1
 
 
-    print(lexer)
-    print(tokenList)
+    # print(lexer)
+    # print(tokenList)
     return tokenList
 

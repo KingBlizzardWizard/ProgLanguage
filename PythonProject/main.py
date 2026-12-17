@@ -2,22 +2,23 @@
 #Comp 350
 import lexer
 import parserEx
-
-def printTree(treeRoot):
-    if treeRoot.token == "Numb":
-        print(treeRoot.value, end="")
-    else:
-        print("(",end="")
-        printTree(treeRoot.left)
-        print(treeRoot.value, end="")
-        printTree(treeRoot.right)
-        print(")", end="")
+import evaluator
+from printTree import printTree
 
 if __name__ == '__main__':
-    srcCode = "1  + 2*3"
+    # srcCode = "2 / 3"
+    # srcCode = "1 + 2 + 3"
+    # srcCode = "1 + 2 * 3"
+    # srcCode = "2 * 3 + 4"
+    srcCode = "1 + 2 * 3 + 4"
+    print(srcCode)
     tokSeq = lexer.tokenize(srcCode)
+    # print(tokSeq.__class__)
+    # print(tokSeq[0][0])
     rootNode = parserEx.parse(0, tokSeq)
     printTree(rootNode)
 
+    eval = evaluator.evaluate(rootNode)
+print(eval)
 
 
